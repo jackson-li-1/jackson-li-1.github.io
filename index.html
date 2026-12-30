@@ -272,15 +272,24 @@ html.cx,html.cx *{cursor:none !important}
 @keyframes lt{0%,12%{transform:matrix(1,0,0,1,0,0)}88%,100%{transform:matrix(1.2,.55,.25,.85,0,0)}}
 @media(prefers-reduced-motion:reduce){.rb,.ar,.lt{animation:none}}
 </style>
+
+<style>
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#3d5afe,#a94dff,#ff5c8a);width:0;z-index:99}
+#toast2{position:fixed;left:50%;bottom:30px;transform:translate(-50%,16px);background:#101012;color:#efece0;padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99}
+#toast2.show{opacity:1;transform:translate(-50%,0)}
+#totop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:.3s;z-index:98}
+#totop.show{opacity:1;pointer-events:auto}
+.chart{transition:transform .25s ease,box-shadow .25s ease}
+</style>
 </head>
 <body>
 <div class="top" id="top">
   <a href="#home">J.L</a>
-  <div class="tr"><nav id="tnav"><a href="#projects">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
+  <div class="tr"><nav id="tnav"><a href="#projects">Work</a><a href="#notes">Notes</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
 </div>
 
 <div class="cdot" id="cdot"></div><div class="ring" id="ring"><span></span></div>
-<nav class="dots" aria-label="Sections"><a href="#home" title="Top" aria-label="Top"></a><a href="#projects" title="Work" aria-label="Work"></a><a href="#about" title="About" aria-label="About"></a><a href="#contact" title="Contact" aria-label="Contact"></a></nav>
+<nav class="dots" aria-label="Sections"><a href="#home" title="Top" aria-label="Top"></a><a href="#projects" title="Work" aria-label="Work"></a><a href="#notes" title="Notes" aria-label="Notes"></a><a href="#about" title="About" aria-label="About"></a><a href="#contact" title="Contact" aria-label="Contact"></a></nav>
 
 <div class="wrap" id="home">
   <div class="stars" id="stars" aria-hidden="true"></div>
@@ -371,6 +380,26 @@ html.cx,html.cx *{cursor:none !important}
 
 <div style="padding-bottom:70px">
   <div class="wrap">
+
+    <section id="notes">
+      <h2 class="sh"><span class="l"><span>LaTeX Notes</span></span></h2>
+      <p class="center fade">Four books I wrote and typeset in LaTeX for tutoring at Hostos Community College. 352 pages.</p>
+      <div class="item fade"><h3>MAT 310 · Calculus III</h3><div class="meta">113 pages · Hostos Community College</div>
+      <ul><li>Parametric and polar curves, vectors, partial derivatives, and multiple integrals.</li>
+      <li>Line and surface integrals, Green's, Stokes', and the Divergence Theorem.</li>
+      <li>Checked example by example against the class lectures and official syllabus.</li></ul>
+      <a class="vlink" href="mat310.pdf">read the PDF →</a></div>
+      <div class="item fade"><h3>MAT 320 · Linear Algebra &amp; Vector Analysis</h3><div class="meta">78 pages · Hostos Community College</div>
+      <ul><li>Linear systems, matrices, determinants, vector spaces, and eigenvalues.</li>
+      <li>Line and surface integrals and the big vector calculus theorems.</li></ul>
+      <a class="vlink" href="mat320.pdf">read the PDF →</a></div>
+      <div class="item fade"><h3>HIS 210 · U.S. History through the Civil War</h3><div class="meta">72 pages · 51 illustrations</div>
+      <ul><li>Colonial America, the Revolution, the early republic, Jacksonian America, and the Civil War.</li></ul>
+      <a class="vlink" href="his210.pdf">read the PDF →</a></div>
+      <div class="item fade"><h3>HIS 211 · U.S. History to the Present</h3><div class="meta">89 pages · 69 illustrations</div>
+      <ul><li>Reconstruction, industrialisation, the World Wars, the Cold War, civil rights, and today.</li></ul>
+      <a class="vlink" href="his211.pdf">read the PDF →</a></div>
+    </section>
     <section id="about">
       <h2 class="sh"><span class="l"><span>About</span></span></h2>
 
@@ -713,6 +742,31 @@ else{
   }
   build();addEventListener('load',function(){setTimeout(build,300)});
   addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,200)});
+})();
+</script>
+
+<div id="progress"></div><div id="toast2">Email copied</div><button id="totop" aria-label="Back to top">↑</button>
+<script>
+(function(){
+ var bar=document.getElementById('progress'),top=document.getElementById('totop'),toast=document.getElementById('toast2');
+ addEventListener('scroll',function(){
+   var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+   bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+   top.classList.toggle('show',h.scrollTop>700);
+ },{passive:true});
+ top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+ function copyEmail(){if(navigator.clipboard)navigator.clipboard.writeText('jacksonli037@gmail.com');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},1800)}
+ document.addEventListener('keydown',function(e){
+   if(e.metaKey||e.ctrlKey||e.altKey)return;
+   var k=e.key.toLowerCase();
+   if(k==='c')copyEmail();
+   var map={w:'#projects',n:'#notes',a:'#about',t:'#home'};
+   if(map[k]){var el=document.querySelector(map[k]);if(el)el.scrollIntoView({behavior:'smooth'})}
+ });
+ document.querySelectorAll('.chart').forEach(function(c){
+   c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-y*4)+'deg) rotateY('+(x*4)+'deg)';c.style.boxShadow='0 14px 34px rgba(16,16,18,.12)'});
+   c.addEventListener('mouseleave',function(){c.style.transform='';c.style.boxShadow=''});
+ });
 })();
 </script>
 </body>
